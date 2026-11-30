@@ -1,0 +1,6 @@
+[workspace]
+resolver = "3"
+members = ["./aoc*"]
+
+[workspace.dependencies]
+rand = "0.10"
