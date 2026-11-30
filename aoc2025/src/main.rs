@@ -1,8 +1,7 @@
-mod day1;
+use crate::day01::solve;
 
-use rand::random;
+mod day01;
 
 fn main() {
-    let rand: u8 = random();
-    println!("Hello, {rand}!");
+    solve();
 }
