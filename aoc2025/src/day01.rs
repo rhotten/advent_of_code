@@ -22,16 +22,19 @@ pub fn solve() {
                 _ => panic!("first char in input line is not L or R"),
             }
         });
-    let mut acc = START;
-    let mut zeros = 0u32;
-    for op in operations {
-        acc += op;
-        acc %= 100;
-        acc += 100;
-        acc %= 100;
-        if acc == 0 {
+    let mut current_position = START;
+    let mut zeros = 0;
+    for mut op in operations {
+        let at_zero = current_position == 0;
+        let total_rounds = op.abs() / 100;
+        zeros += total_rounds;
+        op %= 100;
+        current_position += op;
+        if !at_zero && op != 0 && (current_position <= 0 || current_position >= 100) {
             zeros += 1
         }
+        current_position += 100;
+        current_position %= 100;
     }
 
     println!("{zeros}");
