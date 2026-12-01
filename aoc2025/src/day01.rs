@@ -1,17 +1,10 @@
-use std::fs::read_to_string;
+use std::fmt::Display;
+use anyhow::Result;
 
 const START: i64 = 50;
 
-pub fn solve() {
-    let current_dir: Vec<_> = file!().split('/').collect();
-    let input_file_location = format!(
-        "{year}/problems/{day}/input",
-        year = current_dir[0],
-        day = current_dir[2].strip_suffix(".rs").unwrap()
-    );
-    let read = read_to_string(input_file_location)
-        .unwrap();
-    let operations = read
+pub fn solve(input: &str) -> Result<impl Display + use<>> {
+    let operations = input
         .lines()
         .map(|line| {
             let first_char = line.as_bytes()[0];
@@ -37,5 +30,5 @@ pub fn solve() {
         current_position %= 100;
     }
 
-    println!("{zeros}");
+    Ok(zeros)
 }

@@ -1,7 +1,8 @@
+use util::run::run;
 use crate::day01::solve;
 
 mod day01;
 
 fn main() {
-    solve()
+    run(solve, 1, 2026);
 }

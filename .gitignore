@@ -2,3 +2,5 @@ problems
 target
 *.lock
 .idea
+data
+.env
