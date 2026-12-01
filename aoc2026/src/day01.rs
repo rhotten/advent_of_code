@@ -11,7 +11,7 @@ pub fn solve() {
         });
 
     let mut sorted = map.iter().collect::<Vec<_>>();
-    sorted.sort_unstable_by(|(_, count_a), (_, count_b)| count_a.cmp(count_b).reverse());
+    sorted.sort_unstable_by(|(_, count_a), (_, count_b)| count_a.cmp(count_b));
     let result = sorted[0].0 * sorted[1].0 * sorted[2].0;
     println!("{result}")
 }
