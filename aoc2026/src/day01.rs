@@ -1,8 +1,7 @@
 use std::collections::HashMap;
-use std::fmt::Display;
 use anyhow::Result;
 
-pub fn solve(input: &str) -> Result<impl Display + use<>> {
+pub fn solve(input: &str) -> Result<u32> {
     let map = input
         .lines()
         .map(|id| id.parse::<u32>().unwrap())
